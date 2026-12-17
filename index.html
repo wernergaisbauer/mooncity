@@ -13,7 +13,8 @@
   url(background.png) top center/1438px auto no-repeat,var(--bg);color:var(--text);
  font:16px/1.6 Arial,Helvetica,sans-serif;margin:0;padding:0 0 64px;text-align:left}
 .mc *{box-sizing:border-box}
-@media (max-width:520px){.mc{--px:2px;--tpx:3px}}
+@media (max-width:520px){.mc{--px:2px;--tpx:3px}}   /* the page's pixel: one art pixel = 3 CSS px (phones 2) - pixel-perfect;
+   the title's (--tpx) twice that, on phones 3 */
 /* PHONES' UI A STEP BIGGER (2026-12-17, user: "buttons, logo look very small on the phone"): the buttons,
    the mail box's titles and the pets at 3 px a pixel (whole device pixels at 2x and 3x); the title as wide
    as the column allows: 3.5 px on 2x screens (7 device px), 3.33 on 3x (10) - still whole pixels */
@@ -25,16 +26,13 @@
 /* the banners and the game pictures FROM EDGE TO EDGE on phones (2026-12-17, user) */
 @media (max-width:520px){.mc .sec picture,.mc .sec .stillbox{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
  .mc .sec picture{--px:2.5px}
- .mc .sec .stillbox:not(.game){--px:3px}}   /* the story's 120-px picture: 360 CSS px, nearly the screen */   /* the banner's words as wide as the screen allows (its stars cropped) */
+ .mc .sec .stillbox:not(.game){--px:3px}}   /* the banner's words as wide as the screen allows (its stars cropped); the story's 120-px picture 360 CSS px */
 @media (max-width:520px) and (min-resolution:3dppx){.mc .sec picture{--px:2.6667px}}
 @media (max-width:520px) and (min-width:360px){.mc{--tpx:3.5px}}
 @media (max-width:520px) and (min-width:360px) and (min-resolution:3dppx){.mc{--tpx:3.3334px}}
-/* the title FROM EDGE TO EDGE (2026-12-17, user): past the column's padding, as wide as whole pixels
-   allow - 98 art px at 11 device px on a 3x phone (359 CSS px), 4 px on 2x phones 400+ wide */
-@media (max-width:520px){.mc h1.hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}}
-@media (max-width:520px) and (min-width:380px) and (min-resolution:3dppx){.mc{--tpx:3.6667px}}
-@media (max-width:520px) and (min-width:400px) and (max-resolution:2.9dppx){.mc{--tpx:4px}}   /* the page's pixel: one art pixel = 3 CSS px (phones 2) - pixel-perfect, all of it;
-   the title's (--tpx) twice that, on phones 3 (4 would not fit the column) */
+/* the title FULL WIDTH on phones (2026-12-17, user): the screen's width less 6 px a side (edge to edge it
+   read cut off) - not whole pixels any more, but 98 art px over ~1150 device px is 11-12 each: unseen */
+@media (max-width:520px){.mc h1.hero img{width:calc(100vw - 12px)!important;height:auto!important;max-width:none!important;margin:0 0 0 50%!important;transform:translateX(-50%)}}
 .mc .col{max-width:680px;margin:0 auto;padding:32px 20px 0}
 .mc img,.mc video{display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:0 auto}
 .mc .key{width:100%;border:1px solid #000}

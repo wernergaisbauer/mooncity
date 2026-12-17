@@ -58,7 +58,14 @@
 .mc .ctas{text-align:center;margin:0 0 22px}
 .mc .big{display:inline-block;border-style:solid;border-width:calc(5*var(--px));padding:0 14px;min-height:calc(19*var(--px));
  border-image:url(btn.png) 5 fill / calc(5*var(--px)) stretch;image-rendering:pixelated;text-decoration:none}
-.mc a.big:hover,.mc a.big:focus{border-image-source:url(btn_gold.png);outline:0}
+/* THE BUTTONS' STATES (2026-12-17, user: "do the pressed / hover colours fit?"): the game's own - blue, and
+   the selected one INDIGO with a gold rim; the mouse's hover only where there IS a hover (a phone kept the
+   gold after the tap: iOS's sticky hover), the keyboard's focus always; PRESSED: gold and one art pixel down */
+@media (hover:hover){.mc a.big:hover{border-image-source:url(btn_gold.png)}}
+.mc a.big:focus-visible{border-image-source:url(btn_gold.png);outline:0}
+.mc a.big:focus{outline:0}
+.mc a.big:active{border-image-source:url(btn_gold.png);transform:translateY(var(--px))}
+.mc a.big,.mc .mail.game button{-webkit-tap-highlight-color:transparent}
 .mc .big img{display:block;width:auto;margin:0;image-rendering:pixelated;max-width:none}
 @media (max-width:520px){.mc .big{padding:0 calc(2*var(--px))}}   /* phones: the button's words fit it without being squeezed */
 .mc .notify{scroll-margin-top:60px}
@@ -112,7 +119,10 @@
 .mc .mail.game input[type=email]:focus{outline:0;border-color:#64A5FF}
 .mc .mail.game button{background:none;border-style:solid;border-width:calc(5*var(--px));border-radius:0;padding:0 12px;
  border-image:url(btn.png) 5 fill / calc(5*var(--px)) stretch;image-rendering:pixelated;min-height:calc(19*var(--px))}
-.mc .mail.game button:hover,.mc .mail.game button:focus{border-image-source:url(btn_gold.png);outline:0}
+@media (hover:hover){.mc .mail.game button:hover{border-image-source:url(btn_gold.png)}}
+.mc .mail.game button:focus-visible{border-image-source:url(btn_gold.png);outline:0}
+.mc .mail.game button:focus{outline:0}
+.mc .mail.game button:active{border-image-source:url(btn_gold.png);transform:translateY(var(--px))}
 .mc .mail.game button img{display:block;width:auto;margin:0;image-rendering:pixelated}
 .mc .mail.game .cat{position:absolute;right:28px;top:calc(-14*var(--px) - var(--px));width:calc(20*var(--px));height:calc(14*var(--px));margin:0;image-rendering:pixelated;
  animation:mccat 6s steps(1) infinite}
@@ -178,7 +188,14 @@
 /* 2x phones 400+ wide (iPhone 11, XR: 414) - user's pick, 2026-12-17: 3 device px a pixel, 462 CSS px, centred -
    16 art px a side cropped (the Earth's far rim, the last tower), every figure whole; 100vw was 2.69 px a
    pixel, 2 or 3 by turns (the stars and the city's dither uneven) */
-@media (max-width:520px) and (min-width:400px) and (max-resolution:2.4dppx),(max-width:520px) and (min-width:400px) and (-webkit-max-device-pixel-ratio:2.4){.mc img.key.px{width:462px;margin-left:calc(50% - 231px)}}
+@media (max-width:520px) and (min-width:400px) and (max-resolution:2.4dppx),(max-width:520px) and (min-width:400px) and (-webkit-max-device-pixel-ratio:2.4){.mc img.key.px{width:462px;margin-left:calc(50% - 231px)}
+ .mc .keybox{--kf:1.5px}}
+/* THE FRAME WHOLE (2026-12-17, user: "the box is not complete left and right"): where the phone crops the
+   key art's sides, its 1-px INDIGO frame goes with them - the box draws it again at the screen's edges,
+   one art pixel wide (--kf: 3 device px on 2x, 4 on 3x), the picture clipped inside it */
+@media (max-width:520px){.mc .keybox{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;box-sizing:border-box;
+ border:0 solid #53528C;border-left-width:var(--kf,0);border-right-width:var(--kf,0)}}
+@media (max-width:520px) and (max-width:410px) and (min-resolution:3dppx),(max-width:520px) and (max-width:410px) and (-webkit-min-device-pixel-ratio:3){.mc .keybox{--kf:1.3333px}}
 /* THE GAME PICTURES WHOLE on phones (2026-12-17, user's pick): the 240-px still at whole device pixels that
    fit the screen - 3 a pixel on 2x (360 CSS px), 4 on 3x (320) - score and powerups in view, no swipe;
    other screens keep the swipe at 2 px */
@@ -228,7 +245,7 @@
 <p class="sub">A turn-based roguelike on the Moon</p>
 <div class="ctas"><a class="big" href="#mail"><img src="hero_mail.png" style="height:calc(9*var(--px))" alt="Hear it first"></a></div>
 </div>
-<img class="key px" src="key_art.png" alt="Moon City: Rescue">
+<div class="keybox"><img class="key px" src="key_art.png" alt="Moon City: Rescue"></div>
 <p class="tag">The aliens&#x27; terror freezes every soldier - except Fiona. A turn-based roguelike where every step costs a breath.</p>
 <p class="story">The aliens came for the luminite. Humanity fell. Now only one person can fight back.</p>
 <p class="story">You are Lieutenant Fiona Flock - a young computer scientist whose autism makes her immune to the Telemedes&#x27; psychic terror. While their power leaves soldiers frozen in fear, you stand tall. That makes you humanity&#x27;s last hope.</p>

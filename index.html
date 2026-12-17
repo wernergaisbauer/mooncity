@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon City: Rescue</title>
+<meta name="description" content="The aliens&#x27; terror freezes every soldier - except Fiona. A turn-based roguelike where every step costs a breath.">
+<meta property="og:title" content="Moon City: Rescue">
+<meta property="og:description" content="The aliens&#x27; terror freezes every soldier - except Fiona. A turn-based roguelike where every step costs a breath.">
+<meta property="og:image" content="https://wernergaisbauer.github.io/mooncity/key_art.png">
+<link rel="icon" href="icon.png">
+<style>html,body{margin:0;background:#1b2028}
+.mc{--px:3px;--tpx:6px;--bg:#1b2028;--text:#c6d4df;--soft:#8f98a0;--rule:#3a4a5a;--link:#67c1f5;--gold:#FFDE00;
+ background:linear-gradient(to bottom,transparent 520px,var(--bg) 810px) top center/100% 810px no-repeat,
+  url(background.png) top center/1438px auto no-repeat,var(--bg);color:var(--text);
+ font:16px/1.6 Arial,Helvetica,sans-serif;margin:0;padding:0 0 64px;text-align:left}
+.mc *{box-sizing:border-box}
+@media (max-width:520px){.mc{--px:2px;--tpx:3px}}   /* the page's pixel: one art pixel = 3 CSS px (phones 2) - pixel-perfect, all of it;
+   the title's (--tpx) twice that, on phones 3 (4 would not fit the column) */
+.mc .col{max-width:680px;margin:0 auto;padding:32px 20px 0}
+.mc img,.mc video{display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:0 auto}
+.mc .key{width:100%;border:1px solid #000}
+.mc .herobox{position:relative;overflow:hidden;margin:-32px -20px 18px;padding:1px 20px 4px}
+.mc video.herobg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 64%;
+ image-rendering:pixelated;opacity:.7;z-index:0;margin:0;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);
+ mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}   /* edges fade into the stars */
+.mc .herobox>*:not(.herobg){position:relative;z-index:1}
+@media (min-width:521px){   /* desktop: room under the button too, so Moon City shows there, not behind it */
+ .mc .herobox{padding-bottom:100px}.mc video.herobg{object-position:center 40%}}
+@media (max-width:520px){   /* phones: room under the button, the slice moved so Moon City and Fiona show there */
+ .mc .herobox{padding-bottom:80px}.mc video.herobg{object-position:center 22%}}
+.mc .herobox.reveal{padding-bottom:4px}
+.mc video.herofilm{width:calc(120*var(--px));height:calc(120*var(--px));margin:-6px auto 8px;image-rendering:pixelated;
+ pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);
+ mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}   /* the whole Outro shot, its edges into the stars */
+.mc h1.hero{margin:34px 0 0;text-align:center;line-height:0}
+.mc h1.hero img{width:auto;image-rendering:pixelated;margin:0 auto}   /* margin auto: .mc img is a block */
+.mc .sub{text-align:center;color:#fff;font-size:17px;margin:10px 0 18px;text-shadow:0 0 6px #000,0 0 3px #000}
+.mc .ctas{text-align:center;margin:0 0 22px}
+.mc .big{display:inline-block;border-style:solid;border-width:calc(5*var(--px));padding:0 14px;min-height:calc(19*var(--px));
+ border-image:url(btn.png) 5 fill / calc(5*var(--px)) stretch;image-rendering:pixelated;text-decoration:none}
+.mc a.big:hover,.mc a.big:focus{border-image-source:url(btn_gold.png);outline:0}
+.mc .big img{display:block;width:auto;margin:0;image-rendering:pixelated;max-width:none}
+@media (max-width:520px){.mc .big{padding:0 calc(2*var(--px))}}   /* phones: the button's words fit it without being squeezed */
+.mc .notify{scroll-margin-top:60px}
+.mc .big.withlogo{display:inline-flex;align-items:center;gap:calc(4*var(--px))}
+.mc .big .slogo{width:calc(11*var(--px));height:calc(11*var(--px));image-rendering:auto}   /* Steam's symbol: smooth, never pixelated */
+.mc .roadbox .title{margin-bottom:8px}
+.mc .roadbox .count{display:flex;align-items:flex-end;min-height:calc(9*var(--px));margin:0 0 calc(4*var(--px))}
+.mc .roadbox .count img{width:auto;margin:0 0 0 0;height:calc(9*var(--px))}   /* the pictures are 9 rows (7 squeezed them to 2.33 px a pixel) */
+.mc .roadbox .count img.dg+img.dg{margin-left:var(--px)}
+.mc .roadbox .count img.w{margin-left:calc(4*var(--px))}
+.mc .road{overflow-x:auto;scrollbar-width:none;border:var(--px) solid #53528C;background:#000}
+.mc .road::-webkit-scrollbar{display:none}
+.mc .road .strip{position:relative;width:calc(332*var(--px));height:calc(70*var(--px))}   /* the map + a band for the names and dates */
+.mc .road .strip img{position:absolute;max-width:none;margin:0;image-rendering:pixelated}
+.mc .road .strip img.map{left:0;top:0;width:calc(332*var(--px))}
+.mc .mail.game .radio{position:absolute;left:calc(28px + 14*var(--px));display:none;max-width:none;margin:0;z-index:5;image-rendering:pixelated}
+.mc .mail.game .radio.up{display:block}
+.mc .notify .btns{display:flex;flex-wrap:wrap;gap:10px}
+.mc .notify .btns .big{flex:1 1 calc(100*var(--px));display:flex;align-items:center;justify-content:center}
+.mc .notify .btns .off{opacity:.4;cursor:default}   /* no link yet */
+.mc .ctas .small{margin:10px 0 0;font-size:14px}
+.mc .ctas .small a{color:var(--link);text-shadow:0 0 4px #000,0 0 2px #000,0 1px 1px #000}   /* over the city's lights */
+.mc .story{margin:0 0 14px}
+.mc .closing{margin:22px 0 10px}.mc ul.feat{margin:0 0 18px;padding-left:20px}.mc ul.feat li{margin:3px 0}
+.mc .tag{font-size:18px;color:#fff;text-align:center;margin:22px 0 18px;text-shadow:0 0 6px #000,0 0 3px #000}
+.mc .cta{text-align:center;margin:0 0 26px}
+.mc .steam{display:inline-block;padding:14px 30px;color:#fff;text-decoration:none;font-size:17px;border-radius:2px;
+ background:linear-gradient(to right,#47bfff 5%,#1a44c2 60%)}
+.mc .steam:hover{filter:brightness(1.15)}
+.mc .film{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #000}
+.mc .film video,.mc .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mc .film .play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:8px;padding:0 0 3%;background:none;border:0;cursor:pointer;color:#fff}
+.mc .film .tri{width:calc(23*var(--px));height:calc(23*var(--px));background:url(play.png) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.mc .film .play:hover .tri,.mc .film .play:focus .tri{background-image:url(play_gold.png)}
+.mc .film .play:focus{outline:0}
+.mc .film .lbl{width:auto;margin:0;image-rendering:pixelated}
+.mc .mail{margin:30px 0 8px;padding:22px;background:rgba(14,20,27,.88);border:1px solid var(--rule)}
+.mc .mail h2{margin:0 0 4px;font-size:18px;color:#fff;font-weight:normal;text-transform:uppercase;letter-spacing:1px}
+.mc .mail p{margin:0 0 14px;color:var(--soft);font-size:14px}
+.mc .mail form{display:flex;gap:8px;flex-wrap:wrap}
+.mc .mail input[type=email]{flex:1 1 220px;padding:12px;background:#0e141b;color:#fff;border:1px solid var(--rule);border-radius:2px;font-size:16px}
+.mc .mail button{padding:12px 22px;background:var(--gold);color:#000;border:0;border-radius:2px;font-weight:bold;font-size:16px;cursor:pointer}
+.mc .mail label{display:block;margin-top:10px;font-size:13px;color:var(--soft)}
+.mc .mail.game{position:relative;margin-top:56px;background:#000 url(stars.png) 0 0/calc(96*var(--px)) calc(48*var(--px)) repeat;
+ border:var(--px) solid #53528C;image-rendering:pixelated}
+.mc .mail.game .title{display:block;width:auto;margin:0 0 10px;image-rendering:pixelated}
+.mc .mail.game p{color:#9494FE}
+.mc .mail.game input[type=email]{background:#000;border:var(--px) solid #53528C;border-radius:0}
+.mc .mail.game input[type=email]:focus{outline:0;border-color:#64A5FF}
+.mc .mail.game button{background:none;border-style:solid;border-width:calc(5*var(--px));border-radius:0;padding:0 12px;
+ border-image:url(btn.png) 5 fill / calc(5*var(--px)) stretch;image-rendering:pixelated;min-height:calc(19*var(--px))}
+.mc .mail.game button:hover,.mc .mail.game button:focus{border-image-source:url(btn_gold.png);outline:0}
+.mc .mail.game button img{display:block;width:auto;margin:0;image-rendering:pixelated}
+.mc .mail.game .cat{position:absolute;right:28px;top:calc(-14*var(--px) - var(--px));width:calc(20*var(--px));height:calc(14*var(--px));margin:0;image-rendering:pixelated;
+ animation:mccat 6s steps(1) infinite}
+.mc .mail.game .laika{position:absolute;left:28px;top:calc(-16*var(--px) - var(--px));width:calc(22*var(--px));height:calc(16*var(--px));margin:0;image-rendering:pixelated;scale:-1 1;
+ animation:mccat 6s steps(1) 3s infinite}
+.mc .mail.game .pet{cursor:pointer}
+.mc .mail.game .pet.hop{animation:mchop .4s steps(2) 1}
+@keyframes mchop{0%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+@keyframes mccat{0%,88%,100%{transform:translateY(0)}90%,94%{transform:translateY(-6px)}}
+.mc .mail.game label{color:#9494FE}
+.mc .mail.game label a{color:#64A5FF}
+.mc .mail .thanks{display:none;margin:8px 0 0;color:#FFDE00;font-size:16px}
+.mc .mail.sent form{display:none}
+.mc .mail.sent .thanks{display:block}
+.mc .roadmail{margin-top:calc(6*var(--px))}
+.mc .roadmail .mtitle{display:block;width:auto;margin:0 0 calc(3*var(--px));image-rendering:pixelated}
+.mc .roadmail p{font-size:16px}
+.mc .roadmail.sent form{display:none}
+.mc .roadmail.sent .thanks{display:block}
+.mc .mail{scroll-margin-top:60px}
+.mc .sec{margin-top:40px}
+.mc .sec picture{display:flex;justify-content:center;overflow:hidden}
+.mc .sec picture img{image-rendering:pixelated}   /* desktop: Steam's 616-px banner 1:1 = its 3-px pixels */
+@media (max-width:520px){.mc .sec picture img{width:calc(205*var(--px));max-width:none;height:auto;flex:none}}   /* flex:none - as a flex item it shrank to the column (1.63 px a pixel) */   /* phones: the 2-px redraw, sides cropped */
+.mc .sec p{margin:14px 0}
+.mc .sec .stillbox{display:flex;justify-content:center;overflow:hidden}
+.mc .sec .still{display:block;width:auto;max-width:none;flex:none;image-rendering:pixelated}   /* whole pixels; too wide: the sides cropped */
+@media (min-width:760px){.mc .sec .stillbox{margin:0 -40px}}   /* the 720-px game picture a little wider than the column */
+.mc .sec .stillbox{position:relative}
+.mc .sec .stillbox .scroll{display:flex;justify-content:center}
+.mc .sec .swipe{display:none}
+/* phones (2026-12-15, user picked B over the whole small picture, "a UI trick to scroll the big one"):
+   the game still at the page's 2 px, to the screen's edges, opening on the air and the board
+   (art x 8); a swipe shows the right column (score, powerups); a gold chevron on the right
+   edge says so and fades once it has been swiped (the script below) */
+@media (max-width:520px){
+ .mc .sec .stillbox.game{margin:0 calc(50% - 50vw)}
+ .mc .sec .stillbox.game{cursor:pointer}
+ .mc .sec .stillbox.game .scroll{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .mc .sec .stillbox.game .scroll::-webkit-scrollbar{display:none}
+ .mc .sec .stillbox.game .swipe{display:block;position:absolute;right:calc(3*var(--px));top:50%;
+   transform:translateY(-50%);image-rendering:pixelated;pointer-events:none;transition:opacity .4s;
+   animation:mcswipe 1.2s steps(2) infinite}
+ .mc .sec .stillbox.game.seen .swipe{opacity:0}}
+@keyframes mcswipe{0%{margin-right:0}100%{margin-right:calc(-2*var(--px))}}
+.mc img.key.px{width:616px;max-width:none;border:0;image-rendering:pixelated}   /* no border: it took 2 px off the picture */
+@media (max-width:520px){.mc img.key.px{width:308px}}
+.mc h3{margin:48px 0 8px;font-size:18px;color:#fff;font-weight:normal;text-transform:uppercase;letter-spacing:1px;
+ border-bottom:1px solid var(--rule);padding-bottom:6px}
+.mc .links{text-align:center;margin-top:44px;line-height:2.2}
+.mc .links a{color:var(--link);text-decoration:none;margin:0 10px;white-space:nowrap}
+.mc .stores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mc .stores.n3 .store:last-child{grid-column:1/-1}   /* three tiles (no itch yet): the last one the full width -
+   three in a row squeezed the 79-px signs (237 CSS px) into 183 px, unevenly */
+@media (max-width:520px){.mc .stores{grid-template-columns:1fr}}
+.mc .store{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;
+ background:rgba(14,20,27,.88);border:1px solid var(--rule);color:var(--text);text-decoration:none}
+.mc a.store:hover{border-color:var(--link)}
+.mc .store .logo{height:60px;display:flex;align-items:center;justify-content:center}
+.mc .store img{image-rendering:auto;margin:0}
+.mc .store .h40{height:40px;width:auto}
+.mc .store .h60{height:60px;width:auto}
+.mc .store .sbox{height:48px;padding:8px 18px;border-radius:2px;background:linear-gradient(to right,#47bfff 5%,#1a44c2 60%)}
+.mc .store .sbox img{height:32px;width:auto}
+.mc .store .tbox{height:40px;padding:0 16px;display:flex;align-items:center;border:1px solid var(--soft);border-radius:8px;
+ color:#fff;font-size:17px;letter-spacing:.5px}
+.mc .store .state{font-size:14px;color:var(--soft);text-align:center}
+.mc .store .sign{width:auto;max-width:none;image-rendering:pixelated;margin:0}   /* never squeezed: whole pixels */
+.mc .stores.n1{grid-template-columns:1fr}
+.mc .store .logos{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;min-height:60px}
+.mc .foot{text-align:center;margin-top:18px;font-size:13px;color:var(--soft)}
+.mc .foot a{color:var(--soft)}
+.mc .tplogo{display:block;width:max-content;margin:28px auto 0;text-decoration:none}
+.mc .tplogo img{image-rendering:pixelated;display:block;margin:0 auto}
+.mc .tplogo .pic{width:calc(64*var(--px));height:calc(64*var(--px))}   /* the pets and the logo at 2 page pixels */
+.mc .tplogo .txt{width:auto;margin-top:calc(2*var(--px))}
+.mc .legalbox{margin-top:18px;font-size:13px;color:var(--soft)}
+.mc details.legal{border-top:1px solid var(--rule);padding:10px 0}
+.mc details.legal summary{cursor:pointer;color:var(--text)}
+.mc details.legal h4{margin:14px 0 4px;color:var(--text);font-size:13px}
+.mc details.legal p{margin:6px 0;line-height:1.55}
+.mc details.legal a{color:var(--link)}
+</style>
+</head><body>
+<div class="mc"><div class="col">
+<div class="herobox reveal">
+<h1 class="hero"><img src="hero_title.png" style="height:calc(11*var(--tpx))" alt="Moon City: Rescue"></h1>
+<p class="sub">A turn-based roguelike on the Moon</p>
+<div class="ctas"><a class="big" href="#mail"><img src="hero_mail.png" style="height:calc(9*var(--px))" alt="Hear it first"></a></div>
+</div>
+<img class="key px" src="key_art.png" alt="Moon City: Rescue">
+<p class="tag">The aliens&#x27; terror freezes every soldier - except Fiona. A turn-based roguelike where every step costs a breath.</p>
+<p class="story">The aliens came for the luminite. Humanity fell. Now only one person can fight back.</p>
+<p class="story">You are Lieutenant Fiona Flock - a young computer scientist whose autism makes her immune to the Telemedes&#x27; psychic terror. While their power leaves soldiers frozen in fear, you stand tall. That makes you humanity&#x27;s last hope.</p>
+<p class="story">Sent on a desperate mission to the dark side of the moon, an ambush has scattered your crew. Alone, you must cross 12 days of hostile ground to reach Moon City and send back the luminite that will restore Earth&#x27;s defenses.</p>
+<div class="mail game roadbox" id="road"><img class="laika pet" src="laika.png" alt="Laika - tap her" title="Woof!" role="button" onclick="var a=new Audio('bark.mp3');a.volume=.6;a.play();this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop');mcRadio()"><img class="cat pet" src="cat.png" alt="The space cat - tap it" title="Meow!" role="button" onclick="var a=new Audio('meow.mp3');a.volume=.6;a.play();this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop')"><img class="radio" id="mcradio" alt="" aria-live="polite"><script>(function(){var L=[{"u": "laika_0.png", "t": "Woof! The airlock pays air for every enemy you took down.", "w": 105, "h": 51}, {"u": "laika_1.png", "t": "Guns only shoot straight. Step out of the line!", "w": 110, "h": 41}, {"u": "laika_2.png", "t": "Every step costs air. The short way is the safe way.", "w": 122, "h": 41}, {"u": "laika_3.png", "t": "Bonk! Just walk INTO it. A bump is a hit.", "w": 122, "h": 31}, {"u": "laika_4.png", "t": "Dazed enemies take double damage. Hit them now!", "w": 113, "h": 41}, {"u": "laika_5.png", "t": "Not yet! The airlock pays more for every robot.", "w": 117, "h": 41}, {"u": "laika_6.png", "t": "That pill on its head was air. Grab it!", "w": 115, "h": 31}, {"u": "laika_7.png", "t": "Long-press anything to see what it does next.", "w": 120, "h": 41}, {"u": "laika_8.png", "t": "The cat? It brings air. Mostly.", "w": 108, "h": 31}],i=0,h=null;window.mcRadio=function(){var r=document.getElementById('mcradio');r.src=L[i].u;r.alt=L[i].t;r.style.width='calc('+L[i].w+'*var(--px))';r.style.top='calc(-'+(L[i].h+17)+'*var(--px))';r.className='radio up';i=(i+1)%L.length;clearTimeout(h);h=setTimeout(function(){r.className='radio'},4500)}})()</script><img class="title" src="road_title.png" style="height:calc(9*var(--px))" alt="The road to Moon City"><div class="count" id="mccount"></div><div class="road" id="mcmap"><div class="strip"><img class="map" src="gng_map.png" style="height:calc(48*var(--px))" alt="The stage map from Moon City to the release"><img src="gng_flag.png" alt="" style="left:calc(43*var(--px));top:calc(33*var(--px));width:calc(4*var(--px));height:calc(5*var(--px))"><img src="road_name_museum.png" alt="" style="left:calc(20*var(--px));top:calc(50*var(--px));width:calc(50*var(--px));height:calc(9*var(--px))"><img src="road_date_museum.png" alt="" style="left:calc(30*var(--px));top:calc(60*var(--px));width:calc(31*var(--px));height:calc(9*var(--px))"><img src="gng_flag.png" alt="" style="left:calc(175*var(--px));top:calc(33*var(--px));width:calc(4*var(--px));height:calc(5*var(--px))"><img src="road_name_nextfest.png" alt="" style="left:calc(149*var(--px));top:calc(50*var(--px));width:calc(56*var(--px));height:calc(9*var(--px))"><img src="road_date_nextfest.png" alt="" style="left:calc(160*var(--px));top:calc(60*var(--px));width:calc(34*var(--px));height:calc(9*var(--px))"><img src="road_city_name.png" alt="" style="left:calc(273*var(--px));top:calc(50*var(--px));width:calc(55*var(--px));height:calc(9*var(--px))"><img src="road_city.png" alt="" style="left:calc(288*var(--px));top:calc(60*var(--px));width:calc(25*var(--px));height:calc(9*var(--px))"><img id="mcfiona" src="gng_fiona.png" alt="Fiona" style="left:calc(12*var(--px));top:calc(29*var(--px));width:calc(5*var(--px));height:calc(9*var(--px))"></div></div><script>(function(){
+var S=[{"k": "museum", "a": "2026-12-22", "b": "2026-12-22", "x": 37}, {"k": "nextfest", "a": "2027-06-14", "b": "2027-06-21", "x": 169}],P={"d": ["road_d0.png", "road_d1.png", "road_d2.png", "road_d3.png", "road_d4.png", "road_d5.png", "road_d6.png", "road_d7.png", "road_d8.png", "road_d9.png"], "soon": "road_soon.png", "to_museum": "road_to_museum.png", "to1_museum": "road_to1_museum.png", "now_museum": "road_now_museum.png", "to_nextfest": "road_to_nextfest.png", "to1_nextfest": "road_to1_nextfest.png", "now_nextfest": "road_now_nextfest.png"},px=function(){return parseFloat(getComputedStyle(document.querySelector('.mc')).getPropertyValue('--px'))||3};
+var now=new Date(),t=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),D=function(s){var p=s.split('-');return Date.UTC(+p[0],p[1]-1,+p[2])};
+var fx=12,next=null,on=null;S.forEach(function(s){if(D(s.a)<=t)fx=s.x;if(D(s.a)<=t&&t<=D(s.b))on=s;if(!next&&D(s.a)>t)next=s});
+var f=document.getElementById('mcfiona');f.style.left='calc('+fx+'*var(--px))';
+var c=document.getElementById('mccount'),img=function(u){var i=document.createElement('img');i.src=u;i.alt='';c.appendChild(i);return i};
+if(on&&P['now_'+on.k]){img(P['now_'+on.k])}
+else if(next){var n=Math.round((D(next.a)-t)/864e5);String(n).split('').forEach(function(d){img(P.d[+d]).className='dg'});
+ img(P[(n==1?'to1_':'to_')+next.k]).className='w';c.setAttribute('aria-label',n+' days to '+next.k)}
+else img(P.soon);
+var m=document.getElementById('mcmap'),go=null,wait=null,vis=false,idle=0;
+var at=function(x){m.scrollLeft=Math.round(x)*px()},here=function(){return m.scrollLeft/px()};
+var view=function(){return m.clientWidth/px()},start=function(){return Math.max(0,fx-view()/4)},end=function(){return Math.max(0,332-view())};
+var halt=function(){clearTimeout(go);clearTimeout(wait);go=wait=null};
+var glide=function(b,v,done){var a=here(),t0=performance.now(),step=function(){var x=a+(b>a?1:-1)*v*(performance.now()-t0)/1000;
+ if((b>=a&&x>=b)||(b<a&&x<=b)){at(b);go=null;done();return}at(x);go=setTimeout(step,16)};go=setTimeout(step,16)};
+// the Day card's glide, over and over while the map is in view: hold on Fiona, glide to the city,
+// hold, back; a swipe pauses it, it picks up again after a while
+var loop=function(){halt();if(!vis)return;wait=setTimeout(function(){glide(end(),60,function(){
+ wait=setTimeout(function(){glide(start(),300,function(){wait=setTimeout(loop,2500)})},1500)})},1200)};
+['wheel','touchstart','mousedown','keydown'].forEach(function(e){m.addEventListener(e,function(){halt();clearTimeout(idle);
+ idle=setTimeout(loop,8000)},{passive:true})});
+at(start());
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!vis){vis=true;loop()}
+ else if(!v&&vis){vis=false;halt()}},{threshold:.6}).observe(m);else{vis=true;loop()}
+})()</script><div class="roadmail" id="mail"><img class="mtitle" src="road_mail_title.png" style="height:calc(9*var(--px))" alt="Hear it first"><p>No spam - a few mails a year: the demo, the release, a sale - and now and then a look behind the scenes.</p><iframe name="mcsink" title="" hidden></iframe><form action="https://sendfox.com/form/1kex79/m2oje5" method="post" target="mcsink" onsubmit="var m=this.parentNode;setTimeout(function(){m.className+=' sent'},50)"><input type="email" name="email" id="mcmail" placeholder="your@email.com" required aria-label="Email"><div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="a_password" tabindex="-1" value="" autocomplete="off"></div><button type="submit"><img src="mail_button.png" style="height:calc(9*var(--px))" alt="Notify me"></button><label><input type="checkbox" name="gdpr" value="1" required> I'd like to get mails about Moon City: Rescue - a few a year. I can unsubscribe any time. <a href="#privacy">Privacy</a></label></form><p class="thanks">Woof! Check your inbox - one click and you&#x27;re on the list.</p></div></div>
+<div class="sec"><picture><source media="(max-width:520px)" srcset="banner_1_m.png"><img src="banner_1.png" alt="Every step is a breath"></picture><p>Defeating enemies brings air back - and the airlock pays for every one you took down. Rush for the exit, or stay and fight for the air you will need tomorrow?</p><div class="stillbox game"><div class="scroll"><img class="still" src="still_1.png" style="height:calc(135*var(--px))" alt=""></div><img class="swipe" src="swipe.png" style="height:calc(13*var(--px))" alt=""></div></div>
+<div class="sec"><picture><source media="(max-width:520px)" srcset="banner_2_m.png"><img src="banner_2.png" alt="Never quite alone"></picture><p>A space dog and a space cat have your back. And every step costs a breath - watch the air count down.</p><div class="stillbox game"><div class="scroll"><img class="still" src="still_2.png" style="height:calc(135*var(--px))" alt=""></div><img class="swipe" src="swipe.png" style="height:calc(13*var(--px))" alt=""></div></div>
+<div class="sec"><picture><source media="(max-width:520px)" srcset="banner_3_m.png"><img src="banner_3.png" alt="Find your crew"></picture><p>Your torch sweeps the dark. Four survivors are out there - an android, a scientist, a pilot, and someone who should not be there at all.</p><div class="stillbox"><div class="scroll"><img class="still" src="still_3.png" style="height:calc(120*var(--px))" alt=""></div></div></div>
+<script>(function(){var x=8;function px(e){return parseFloat(getComputedStyle(e).getPropertyValue('--px'))||2}function on(){return matchMedia('(max-width:520px)').matches}document.querySelectorAll('.stillbox.game').forEach(function(b){var s=b.querySelector('.scroll'),start=null,drag=null,moved=0;function open(){if(on())s.scrollLeft=x*px(b)}s.addEventListener('scroll',function(){if(start!=null&&Math.abs(s.scrollLeft-start)>4)b.classList.add('seen')});b.addEventListener('click',function(){var m=moved;moved=0;if(!on()||m>4)return;var end=s.scrollWidth-s.clientWidth;s.scrollTo({left:s.scrollLeft<end/2?end:x*px(b),behavior:'smooth'})});s.addEventListener('pointerdown',function(e){moved=0;if(e.pointerType!='mouse'||!on())return;drag={x:e.clientX,l:s.scrollLeft};s.setPointerCapture(e.pointerId);e.preventDefault()});s.addEventListener('pointermove',function(e){if(!drag)return;moved=Math.max(moved,Math.abs(e.clientX-drag.x));s.scrollLeft=drag.l-(e.clientX-drag.x)});function up(){drag=null}s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);addEventListener('load',function(){open();start=s.scrollLeft});open()})})()</script>
+<p class="closing">Outsmart reprogrammed robots. Face alien footsoldiers. Most expeditions end out of air rather than in the city. That is the job. Then you start again, one day smarter.</p>
+<ul class="feat"><li>Coffee-break roguelike - a full run in about 10 minutes</li><li>Turn-based on a small board: every enemy shows its next move</li><li>12 procedurally generated days, and a Second Quest once you reach the city</li><li>Powerups to unlock: starguns, moon boots, a disco ball, a neutron bomb - and a space dog and a space cat at your side</li><li>A story told in pixel-art cutscenes</li><li>3 difficulty levels - easy to learn, hard to master</li><li>Keyboard and controller support on Steam</li></ul>
+<h3>Where to play</h3>
+<div class="stores n1"><a class="store" href="#mail" onclick="var m=document.getElementById('mcmail');if(m)setTimeout(function(){m.focus({preventScroll:true})},400)"><span class="logos"><span class="sbox"><img src="badge_steam.svg" alt="Steam"></span><span class="tbox">Android</span><span class="tbox">iPhone &amp; iPad</span></span><img class="sign" src="sign_soon.png" style="height:calc(20*var(--px))" alt="Coming soon"><span class="state">get a mail when it's out</span></a></div>
+<h3>About</h3>
+<p>Moon City: Rescue is a coffee-break roguelike by Werner Gaisbauer / Trivial Pixels, made in Vienna. It began on Android; now it&#x27;s coming to Steam, with the big screen and a controller - and back to phones.</p>
+<a class="tplogo" href="https://www.trivialpixels.com/" target="_blank" rel="noopener"><img class="pic" src="tp_logo_pic.png" alt=""><img class="txt" src="tp_logo_txt.png" style="height:calc(18*var(--px))" alt="Trivial Pixels"></a>
+<p class="foot"><a href="mailto:hello@trivialpixels.com">hello@trivialpixels.com</a> - <a href="#impressum">Legal notice (Impressum)</a> - <a href="#privacy">Privacy (GDPR)</a></p>
+<div class="legalbox"><details class="legal" id="impressum"><summary>Legal notice (Impressum)</summary><p>Werner Gaisbauer<br>Tendlergasse 15<br>1090 Vienna<br>Austria<br>Email: <a href="mailto:hello@trivialpixels.com">hello@trivialpixels.com</a></p><p>Responsible for content: Werner Gaisbauer</p><p>Disclosure (Austrian Media Act, section 25): media owner Werner Gaisbauer, Vienna; field of business: development and publishing of video games. Purpose of this page: information about the video game Moon City: Rescue by Trivial Pixels.</p></details><details class="legal" id="privacy"><summary>Privacy (GDPR / DSGVO)</summary><p><b>Short version:</b> this page sets no cookies, has no analytics, no ads, no tracking, no social-media buttons and loads no fonts or videos from other servers. Every picture and video come from this page itself.</p><h4>Who is responsible</h4><p>Werner Gaisbauer<br>Tendlergasse 15<br>1090 Vienna<br>Austria<br><a href="mailto:hello@trivialpixels.com">hello@trivialpixels.com</a></p><h4>Hosting</h4><p>This page is hosted by GitHub Pages (GitHub, Inc., USA). When you open it, the host's servers log technical data (IP address, browser, time) to deliver the page and keep it secure. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). The host is in the USA; the transfer rests on the EU-US Data Privacy Framework and the EU standard contractual clauses (Art. 45, 46 GDPR).</p><h4>The short address</h4><p>If you came through trivialpixels.com/mooncity, that address is a redirect run by Squarespace (Squarespace, Inc., USA), which hosts trivialpixels.com; its servers log the same technical data for that one request (Art. 6(1)(f) GDPR).</p><h4>The mailing list</h4><p>Nothing of the mailing service loads with this page. Only when you sign up are your email address, the time and your IP address (as proof of your consent) sent to and stored with <b>SendFox</b> (Sumo Group Inc., Austin, Texas, USA), the service that sends the mails; it processes them on our behalf, in the USA. You first get a mail to confirm (double opt-in); without that click you get no mails. Legal basis: your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time with the unsubscribe link in every mail, or by writing to <a href="mailto:hello@trivialpixels.com">hello@trivialpixels.com</a>; the address is then deleted. A few mails a year: the demo, the release, a sale, now and then a look behind the scenes.</p><h4>Email</h4><p>If you write to <a href="mailto:hello@trivialpixels.com">hello@trivialpixels.com</a>, your address and your message are used only to answer you (Art. 6(1)(f) GDPR, or (b) for a question about a purchase) and deleted when the matter is done, unless the law asks to keep them longer.</p><h4>Links to stores</h4><p>Steam, Google Play, the App Store and itch.io are only contacted when you click their link; from then on their own privacy policies apply.</p><h4>The game</h4><p>The game's own privacy policy: <a href="https://sites.google.com/view/privacy-policy-for-moon-city" target="_blank" rel="noopener">Privacy policy for Moon City</a>.</p><h4>Your rights</h4><p>You can ask for access to, correction or deletion of your data, restriction of or objection to its use, and data portability - write to <a href="mailto:hello@trivialpixels.com">hello@trivialpixels.com</a>. You can also complain to the Austrian data protection authority (Datenschutzbehörde, dsb.gv.at).</p></details></div><script>(function(){function o(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}addEventListener('hashchange',o);o()})()</script>
+</div></div>
+</body></html>

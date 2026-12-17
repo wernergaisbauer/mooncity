@@ -13,7 +13,13 @@
   url(background.png) top center/1438px auto no-repeat,var(--bg);color:var(--text);
  font:16px/1.6 Arial,Helvetica,sans-serif;margin:0;padding:0 0 64px;text-align:left}
 .mc *{box-sizing:border-box}
-@media (max-width:520px){.mc{--px:2px;--tpx:3px}}   /* the page's pixel: one art pixel = 3 CSS px (phones 2) - pixel-perfect, all of it;
+@media (max-width:520px){.mc{--px:2px;--tpx:3px}}
+/* PHONES' UI A STEP BIGGER (2026-12-17, user: "buttons, logo look very small on the phone"): the buttons,
+   the mail box's titles and the pets at 3 px a pixel (whole device pixels at 2x and 3x); the title as wide
+   as the column allows: 3.5 px on 2x screens (7 device px), 3.33 on 3x (10) - still whole pixels */
+@media (max-width:520px){.mc .ctas,.mc .mail .title,.mc .roadmail .mtitle,.mc form.signup,.mc .pet,.mc .radio{--px:3px}}
+@media (max-width:520px) and (min-width:360px){.mc{--tpx:3.5px}}
+@media (max-width:520px) and (min-width:360px) and (min-resolution:3dppx){.mc{--tpx:3.3334px}}   /* the page's pixel: one art pixel = 3 CSS px (phones 2) - pixel-perfect, all of it;
    the title's (--tpx) twice that, on phones 3 (4 would not fit the column) */
 .mc .col{max-width:680px;margin:0 auto;padding:32px 20px 0}
 .mc img,.mc video{display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:0 auto}

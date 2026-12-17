@@ -22,6 +22,8 @@
  .mc .mail.game{padding-left:14px;padding-right:14px}
  .mc .roadbox .title,.mc .roadmail .mtitle{--px:2.5px}}   /* the road's head fits the box: 120 art px (3 squeezed it) */
 @media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2.6667px}}   /* 8 device px */
+@media (max-width:399px){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2px}}   /* narrower phones: 2.5 squeezed it (375 wide: 2.4) */
+@media (max-width:339px){.mc .roadbox .title,.mc .roadmail .mtitle{--px:1.5px}}   /* 320-wide 2x phones: 3 device px */
 @media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .radio{--px:2.3333px}}   /* Laika's speech box: 7 device px, its widest line (122 art px) still on the screen */
 /* the banners and the game pictures FROM EDGE TO EDGE on phones (2026-12-17, user) */
 @media (max-width:520px){.mc .sec picture,.mc .sec .stillbox{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
@@ -56,7 +58,12 @@
 .mc h1.hero img{width:auto;image-rendering:pixelated;margin:0 auto}   /* margin auto: .mc img is a block */
 .mc .sub{text-align:center;color:#fff;font-size:17px;margin:10px 0 18px;text-shadow:0 0 6px #000,0 0 3px #000}
 .mc .ctas{text-align:center;margin:0 0 22px}
-.mc .big{display:inline-block;border-style:solid;border-width:calc(5*var(--px));padding:0 14px;min-height:calc(19*var(--px));
+.mc .stores .sbtn{display:block;width:100%;text-align:center;margin:0}
+/* the one box's gaps in whole art pixels, all the same (2026-12-17: 8 / 14 / 4 before, 12 px and 8 px
+   fell between the pixels on 1.5 / 2.5 px screens) */
+.mc .stores.n1 .store{gap:calc(6*var(--px));padding:calc(8*var(--px)) 10px}
+.mc .stores.n1 .store .logos{gap:calc(6*var(--px))}
+.mc .big{display:inline-block;border-style:solid;border-width:calc(5*var(--px));padding:0 calc(5*var(--px));min-height:calc(19*var(--px));
  border-image:url(btn.png) 5 fill / calc(5*var(--px)) stretch;image-rendering:pixelated;text-decoration:none}
 /* THE BUTTONS' STATES (2026-12-17, user: "do the pressed / hover colours fit?"): the game's own - blue, and
    the selected one INDIGO with a gold rim; the mouse's hover only where there IS a hover (a phone kept the
@@ -114,6 +121,12 @@
 .mc .mail.game{position:relative;margin-top:56px;background:#000 url(stars.png) 0 0/calc(96*var(--px)) calc(48*var(--px)) repeat;
  border:var(--px) solid #53528C;image-rendering:pixelated}
 .mc .mail.game .title{display:block;width:auto;margin:0 0 10px;image-rendering:pixelated}
+/* whole art pixels between the pixel pieces (2026-12-17 audit: 10 px = 3.33 art on desktop, 22 px padding
+   put Laika 8.33 art over the title): the road's title 5 art px over the count, the box's top 7 (phones 11) */
+.mc .mail.game .title:has(+ .count){margin-bottom:0}
+.mc .mail.game .title + .count{margin-top:calc(5*var(--px))}
+.mc .mail.game{padding-top:calc(7*var(--px))}
+@media (max-width:520px){.mc .mail.game{padding-top:calc(11*var(--px))}}
 .mc .mail.game p{color:#9494FE}
 .mc .mail.game input[type=email]{background:#000;border:var(--px) solid #53528C;border-radius:0}
 .mc .mail.game input[type=email]:focus{outline:0;border-color:#64A5FF}
@@ -284,7 +297,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){var v=
 <p class="closing">Outsmart reprogrammed robots. Face alien footsoldiers. Most expeditions end out of air rather than in the city. That is the job. Then you start again, one day smarter.</p>
 <ul class="feat"><li>Coffee-break roguelike - a full run in about 10 minutes</li><li>Turn-based on a small board: every enemy shows its next move</li><li>12 procedurally generated days, and a Second Quest once you reach the city</li><li>Powerups to unlock: starguns, moon boots, a disco ball, a neutron bomb - and a space dog and a space cat at your side</li><li>A story told in pixel-art cutscenes</li><li>3 difficulty levels - easy to learn, hard to master</li><li>Keyboard and controller support on Steam</li></ul>
 <h3>Where to play</h3>
-<div class="stores n1"><div class="store"><span class="logos"><a class="plink" href="https://store.steampowered.com/app/5828050/" target="_blank" rel="noopener" title="Wishlist on Steam"><img class="plate" src="plate_steam.png" style="height:calc(20*var(--px))" alt="Steam"></a><img class="plate" src="plate_android.png" style="height:calc(20*var(--px))" alt="Android"><img class="plate" src="plate_ios.png" style="height:calc(20*var(--px))" alt="iPhone &amp; iPad"></span><img class="sign" src="sign_soon.png" style="height:calc(20*var(--px))" alt="Coming soon"><a class="state" href="#mail" onclick="var m=document.getElementById('mcmail');if(m)setTimeout(function(){m.focus({preventScroll:true})},400)">hear it first</a></div></div>
+<div class="stores n1"><div class="store"><span class="logos"><span class="sbtn"><a class="big withlogo" href="https://store.steampowered.com/app/5828050/" target="_blank" rel="noopener"><img class="slogo" src="steam_symbol.svg" alt=""><img src="hero_steam.png" style="height:calc(9*var(--px))" alt="Wishlist on Steam"></a></span><img class="plate" src="plate_android.png" style="height:calc(20*var(--px))" alt="Android"><img class="plate" src="plate_ios.png" style="height:calc(20*var(--px))" alt="iPhone &amp; iPad"></span><img class="sign" src="sign_soon.png" style="height:calc(20*var(--px))" alt="Coming soon"><a class="state" href="#mail" onclick="var m=document.getElementById('mcmail');if(m)setTimeout(function(){m.focus({preventScroll:true})},400)">hear it first</a></div></div>
 <h3>About</h3>
 <p>Moon City: Rescue is a coffee-break roguelike by Werner Gaisbauer / Trivial Pixels, made in Vienna. It began on Android; now it&#x27;s coming to Steam, with the big screen and a controller - and back to phones.</p>
 <div class="tplogo"><img class="pic" src="tp_logo_pic.png" alt=""><img class="txt" src="tp_logo_txt.png" style="height:calc(18*var(--px))" alt="Trivial Pixels"></div>

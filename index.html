@@ -17,10 +17,16 @@
 /* PHONES' UI A STEP BIGGER (2026-12-17, user: "buttons, logo look very small on the phone"): the buttons,
    the mail box's titles and the pets at 3 px a pixel (whole device pixels at 2x and 3x); the title as wide
    as the column allows: 3.5 px on 2x screens (7 device px), 3.33 on 3x (10) - still whole pixels */
-@media (max-width:520px){.mc .ctas,.mc .mail .title,.mc .roadmail .mtitle,.mc form.signup,.mc .pet,.mc .radio{--px:3px}
+@media (max-width:520px){.mc .ctas,.mc .mail .title,.mc .roadmail .mtitle,.mc form.signup,.mc .pet{--px:3px}
  .mc .mail.game{padding-left:14px;padding-right:14px}
  .mc .roadbox .title,.mc .roadmail .mtitle{--px:2.5px}}   /* the road's head fits the box: 120 art px (3 squeezed it) */
 @media (max-width:520px) and (min-resolution:3dppx){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2.6667px}}   /* 8 device px */
+@media (max-width:520px) and (min-resolution:3dppx){.mc .radio{--px:2.3333px}}   /* Laika's speech box: 7 device px, its widest line (122 art px) still on the screen */
+/* the banners and the game pictures FROM EDGE TO EDGE on phones (2026-12-17, user) */
+@media (max-width:520px){.mc .sec picture,.mc .sec .stillbox{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+ .mc .sec picture{--px:2.5px}
+ .mc .sec .stillbox:not(.game){--px:3px}}   /* the story's 120-px picture: 360 CSS px, nearly the screen */   /* the banner's words as wide as the screen allows (its stars cropped) */
+@media (max-width:520px) and (min-resolution:3dppx){.mc .sec picture{--px:2.6667px}}
 @media (max-width:520px) and (min-width:360px){.mc{--tpx:3.5px}}
 @media (max-width:520px) and (min-width:360px) and (min-resolution:3dppx){.mc{--tpx:3.3334px}}   /* the page's pixel: one art pixel = 3 CSS px (phones 2) - pixel-perfect, all of it;
    the title's (--tpx) twice that, on phones 3 (4 would not fit the column) */

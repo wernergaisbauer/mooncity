@@ -21,20 +21,20 @@
 @media (max-width:520px){.mc .ctas,.mc .mail .title,.mc .roadmail .mtitle,.mc form.signup,.mc .pet{--px:3px}
  .mc .mail.game{padding-left:14px;padding-right:14px}
  .mc .roadbox .title,.mc .roadmail .mtitle{--px:2.5px}}   /* the road's head fits the box: 120 art px (3 squeezed it) */
-@media (max-width:520px) and (min-resolution:3dppx){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2.6667px}}   /* 8 device px */
-@media (max-width:520px) and (min-resolution:3dppx){.mc .radio{--px:2.3333px}}   /* Laika's speech box: 7 device px, its widest line (122 art px) still on the screen */
+@media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2.6667px}}   /* 8 device px */
+@media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .radio{--px:2.3333px}}   /* Laika's speech box: 7 device px, its widest line (122 art px) still on the screen */
 /* the banners and the game pictures FROM EDGE TO EDGE on phones (2026-12-17, user) */
 @media (max-width:520px){.mc .sec picture,.mc .sec .stillbox{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
  .mc .sec picture{--px:2.5px}
  .mc .sec .stillbox:not(.game){--px:3px}}   /* the banner's words as wide as the screen allows (its stars cropped); the story's 120-px picture 360 CSS px */
-@media (max-width:520px) and (min-resolution:3dppx){.mc .sec picture{--px:2.6667px}}
+@media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .sec picture{--px:2.6667px}}
 @media (max-width:520px) and (min-width:360px){.mc{--tpx:3.5px}}
-@media (max-width:520px) and (min-width:400px) and (max-resolution:2.4dppx){.mc{--tpx:4px}}
-@media (max-width:520px) and (max-resolution:2.4dppx){.mc h1.hero img{max-width:none;margin:0 0 0 50%!important;transform:translateX(-50%)}}   /* iPhone 11 (414 wide, 2x): 392 CSS px, 8 device px a pixel - full width AND whole pixels */
-@media (max-width:520px) and (min-width:360px) and (min-resolution:3dppx){.mc{--tpx:3.3334px}}
+@media (max-width:520px) and (min-width:400px) and (max-resolution:2.4dppx),(max-width:520px) and (min-width:400px) and (-webkit-max-device-pixel-ratio:2.4){.mc{--tpx:4px}}
+@media (max-width:520px) and (max-resolution:2.4dppx),(max-width:520px) and (-webkit-max-device-pixel-ratio:2.4){.mc h1.hero img{max-width:none;margin:0 0 0 50%!important;transform:translateX(-50%)}}   /* iPhone 11 (414 wide, 2x): 392 CSS px, 8 device px a pixel - full width AND whole pixels */
+@media (max-width:520px) and (min-width:360px) and (min-resolution:3dppx),(max-width:520px) and (min-width:360px) and (-webkit-min-device-pixel-ratio:3){.mc{--tpx:3.3334px}}
 /* the title FULL WIDTH on phones (2026-12-17, user): the screen's width less 6 px a side (edge to edge it
    read cut off) - not whole pixels any more, but 98 art px over ~1150 device px is 11-12 each: unseen */
-@media (max-width:520px) and (min-resolution:2.5dppx){.mc h1.hero img{width:calc(100vw - 12px)!important;height:auto!important;max-width:none!important;margin:0 0 0 50%!important;transform:translateX(-50%)}}
+@media (max-width:520px) and (min-resolution:2.5dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:2.5){.mc h1.hero img{width:calc(100vw - 12px)!important;height:auto!important;max-width:none!important;margin:0 0 0 50%!important;transform:translateX(-50%)}}
 .mc .col{max-width:680px;margin:0 auto;padding:32px 20px 0}
 .mc img,.mc video{display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:0 auto}
 .mc .key{width:100%;border:1px solid #000}
@@ -144,6 +144,15 @@
 .mc .sec .stillbox{position:relative}
 .mc .sec .stillbox .scroll{display:flex;justify-content:center}
 .mc .sec .swipe{display:none}
+.mc .sec .still.p{display:none}
+/* PHONE_STILLS: the portrait game on phones, whole (see PHONE_STILLS) */
+@media (max-width:520px){.mc .sec .stillbox.game.hasp{--px:2px;cursor:default}
+ .mc .sec .stillbox.game.hasp .scroll{display:flex;justify-content:center;overflow:hidden}
+ .mc .sec .stillbox.game.hasp .swipe,.mc .sec .stillbox.game.hasp .still:not(.p){display:none}
+ .mc .sec .stillbox.game.hasp .still.p{display:block}}
+@media (max-width:520px) and (min-width:340px) and (max-resolution:2.4dppx),(max-width:520px) and (min-width:340px) and (-webkit-max-device-pixel-ratio:2.4){.mc .sec .stillbox.game.hasp{--px:2.5px}}
+@media (max-width:520px) and (min-width:400px) and (max-resolution:2.4dppx),(max-width:520px) and (min-width:400px) and (-webkit-max-device-pixel-ratio:2.4){.mc .sec .stillbox.game.hasp{--px:3px}}
+@media (max-width:520px) and (min-width:360px) and (min-resolution:3dppx),(max-width:520px) and (min-width:360px) and (-webkit-min-device-pixel-ratio:3){.mc .sec .stillbox.game.hasp{--px:2.6667px}}
 /* phones (2026-12-15, user picked B over the whole small picture, "a UI trick to scroll the big one"):
    the game still at the page's 2 px, to the screen's edges, opening on the air and the board
    (art x 8); a swipe shows the right column (score, powerups); a gold chevron on the right
@@ -165,16 +174,16 @@
    show it whole), centred past the column's padding; other phones the screen's width */
 @media (max-width:520px){.mc{overflow-x:clip}
  .mc img.key.px{width:100vw;margin-left:calc(50% - 50vw);margin-right:0}}
-@media (max-width:520px) and (min-resolution:3dppx){.mc img.key.px{width:410.6667px;margin-left:calc(50% - 205.3333px)}}
+@media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc img.key.px{width:410.6667px;margin-left:calc(50% - 205.3333px)}}
 /* 2x phones 400+ wide (iPhone 11, XR: 414) - user's pick, 2026-12-17: 3 device px a pixel, 462 CSS px, centred -
    16 art px a side cropped (the Earth's far rim, the last tower), every figure whole; 100vw was 2.69 px a
    pixel, 2 or 3 by turns (the stars and the city's dither uneven) */
-@media (max-width:520px) and (min-width:400px) and (max-resolution:2.4dppx){.mc img.key.px{width:462px;margin-left:calc(50% - 231px)}}
+@media (max-width:520px) and (min-width:400px) and (max-resolution:2.4dppx),(max-width:520px) and (min-width:400px) and (-webkit-max-device-pixel-ratio:2.4){.mc img.key.px{width:462px;margin-left:calc(50% - 231px)}}
 /* THE GAME PICTURES WHOLE on phones (2026-12-17, user's pick): the 240-px still at whole device pixels that
    fit the screen - 3 a pixel on 2x (360 CSS px), 4 on 3x (320) - score and powerups in view, no swipe;
    other screens keep the swipe at 2 px */
-@media (max-width:520px) and (min-width:360px) and (max-resolution:2.4dppx){.mc .sec .stillbox.game{--px:1.5px;cursor:default} .mc .sec .stillbox.game .scroll{display:flex;justify-content:center;overflow:hidden} .mc .sec .stillbox.game .swipe{display:none}}
-@media (max-width:520px) and (min-width:320px) and (min-resolution:3dppx){.mc .sec .stillbox.game{--px:1.3333px;cursor:default} .mc .sec .stillbox.game .scroll{display:flex;justify-content:center;overflow:hidden} .mc .sec .stillbox.game .swipe{display:none}}
+@media (max-width:520px) and (min-width:360px) and (max-resolution:2.4dppx),(max-width:520px) and (min-width:360px) and (-webkit-max-device-pixel-ratio:2.4){.mc .sec .stillbox.game{--px:1.5px;cursor:default} .mc .sec .stillbox.game .scroll{display:flex;justify-content:center;overflow:hidden} .mc .sec .stillbox.game .swipe{display:none}}
+@media (max-width:520px) and (min-width:320px) and (min-resolution:3dppx),(max-width:520px) and (min-width:320px) and (-webkit-min-device-pixel-ratio:3){.mc .sec .stillbox.game{--px:1.3333px;cursor:default} .mc .sec .stillbox.game .scroll{display:flex;justify-content:center;overflow:hidden} .mc .sec .stillbox.game .swipe{display:none}}
 .mc h3{margin:48px 0 8px;font-size:18px;color:#fff;font-weight:normal;text-transform:uppercase;letter-spacing:1px;
  border-bottom:1px solid var(--rule);padding-bottom:6px}
 .mc .links{text-align:center;margin-top:44px;line-height:2.2}
@@ -250,8 +259,8 @@ at(start());
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!vis){vis=true;loop()}
  else if(!v&&vis){vis=false;halt()}},{threshold:.6}).observe(m);else{vis=true;loop()}
 })()</script><div class="roadmail" id="mail"><img class="mtitle" src="road_mail_title.png" style="height:calc(9*var(--px))" alt="Hear it first"><p>No spam - a few mails a year: the demo, the release, a sale - and now and then a look behind the scenes.</p><form class="signup" action="https://sendfox.com/form/1kex79/m2oje5" method="get" target="_blank" rel="noopener"><button type="submit"><img src="mail_button.png" style="height:calc(9*var(--px))" alt="Notify me"></button><label>Opens the sign-up page of SendFox, the service that sends the mails, in a new tab. You confirm by mail; unsubscribe any time. <a href="#privacy">Privacy</a></label></form></div></div>
-<div class="sec"><picture><source media="(max-width:520px)" srcset="banner_1_m.png"><img src="banner_1.png" alt="Every step is a breath"></picture><p>Defeating enemies brings air back - and the airlock pays for every one you took down. Rush for the exit, or stay and fight for the air you will need tomorrow?</p><div class="stillbox game"><div class="scroll"><img class="still" src="still_1.png" style="height:calc(135*var(--px))" alt=""></div><img class="swipe" src="swipe.png" style="height:calc(13*var(--px))" alt=""></div></div>
-<div class="sec"><picture><source media="(max-width:520px)" srcset="banner_2_m.png"><img src="banner_2.png" alt="Never quite alone"></picture><p>A space dog and a space cat have your back. And every step costs a breath - watch the air count down.</p><div class="stillbox game"><div class="scroll"><img class="still" src="still_2.png" style="height:calc(135*var(--px))" alt=""></div><img class="swipe" src="swipe.png" style="height:calc(13*var(--px))" alt=""></div></div>
+<div class="sec"><picture><source media="(max-width:520px)" srcset="banner_1_m.png"><img src="banner_1.png" alt="Every step is a breath"></picture><p>Defeating enemies brings air back - and the airlock pays for every one you took down. Rush for the exit, or stay and fight for the air you will need tomorrow?</p><div class="stillbox game hasp"><div class="scroll"><img class="still" src="still_1.png" style="height:calc(135*var(--px))" alt=""><img class="still p" src="still_1p.png" style="height:calc(240*var(--px))" alt=""></div><img class="swipe" src="swipe.png" style="height:calc(13*var(--px))" alt=""></div></div>
+<div class="sec"><picture><source media="(max-width:520px)" srcset="banner_2_m.png"><img src="banner_2.png" alt="Never quite alone"></picture><p>A space dog and a space cat have your back. And every step costs a breath - watch the air count down.</p><div class="stillbox game hasp"><div class="scroll"><img class="still" src="still_2.png" style="height:calc(135*var(--px))" alt=""><img class="still p" src="still_2p.png" style="height:calc(240*var(--px))" alt=""></div><img class="swipe" src="swipe.png" style="height:calc(13*var(--px))" alt=""></div></div>
 <div class="sec"><picture><source media="(max-width:520px)" srcset="banner_3_m.png"><img src="banner_3.png" alt="Find your crew"></picture><p>Your torch sweeps the dark. Four survivors are out there - an android, a scientist, a pilot, and someone who should not be there at all.</p><div class="stillbox"><div class="scroll"><img class="still" src="still_3.png" style="height:calc(120*var(--px))" alt=""></div></div></div>
 <script>(function(b){var x=8;function px(e){return parseFloat(getComputedStyle(e).getPropertyValue('--px'))||2}function on(b){return matchMedia('(max-width:520px)').matches&&getComputedStyle(b.querySelector('.scroll')).overflowX!='hidden'}document.querySelectorAll('.stillbox.game').forEach(function(b){var s=b.querySelector('.scroll'),start=null,drag=null,moved=0;function open(){if(on(b))s.scrollLeft=x*px(b)}s.addEventListener('scroll',function(b){if(start!=null&&Math.abs(s.scrollLeft-start)>4)b.classList.add('seen')});b.addEventListener('click',function(b){var m=moved;moved=0;if(!on(b)||m>4)return;var end=s.scrollWidth-s.clientWidth;s.scrollTo({left:s.scrollLeft<end/2?end:x*px(b),behavior:'smooth'})});s.addEventListener('pointerdown',function(e){moved=0;if(e.pointerType!='mouse'||!on(b))return;drag={x:e.clientX,l:s.scrollLeft};s.setPointerCapture(e.pointerId);e.preventDefault()});s.addEventListener('pointermove',function(e){if(!drag)return;moved=Math.max(moved,Math.abs(e.clientX-drag.x));s.scrollLeft=drag.l-(e.clientX-drag.x)});function up(){drag=null}s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);addEventListener('load',function(b){open();start=s.scrollLeft});open()})})()</script>
 <p class="closing">Outsmart reprogrammed robots. Face alien footsoldiers. Most expeditions end out of air rather than in the city. That is the job. Then you start again, one day smarter.</p>

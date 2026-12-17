@@ -17,7 +17,10 @@
 /* PHONES' UI A STEP BIGGER (2026-12-17, user: "buttons, logo look very small on the phone"): the buttons,
    the mail box's titles and the pets at 3 px a pixel (whole device pixels at 2x and 3x); the title as wide
    as the column allows: 3.5 px on 2x screens (7 device px), 3.33 on 3x (10) - still whole pixels */
-@media (max-width:520px){.mc .ctas,.mc .mail .title,.mc .roadmail .mtitle,.mc form.signup,.mc .pet,.mc .radio{--px:3px}}
+@media (max-width:520px){.mc .ctas,.mc .mail .title,.mc .roadmail .mtitle,.mc form.signup,.mc .pet,.mc .radio{--px:3px}
+ .mc .mail.game{padding-left:14px;padding-right:14px}
+ .mc .roadbox .title,.mc .roadmail .mtitle{--px:2.5px}}   /* the road's head fits the box: 120 art px (3 squeezed it) */
+@media (max-width:520px) and (min-resolution:3dppx){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2.6667px}}   /* 8 device px */
 @media (max-width:520px) and (min-width:360px){.mc{--tpx:3.5px}}
 @media (max-width:520px) and (min-width:360px) and (min-resolution:3dppx){.mc{--tpx:3.3334px}}   /* the page's pixel: one art pixel = 3 CSS px (phones 2) - pixel-perfect, all of it;
    the title's (--tpx) twice that, on phones 3 (4 would not fit the column) */
@@ -146,6 +149,12 @@
 @keyframes mcswipe{0%{margin-right:0}100%{margin-right:calc(-2*var(--px))}}
 .mc img.key.px{width:616px;max-width:none;border:0;image-rendering:pixelated}   /* no border: it took 2 px off the picture */
 @media (max-width:520px){.mc img.key.px{width:308px}}
+/* the key art AS BIG AS THE PHONE ALLOWS (2026-12-17, user): 308 art px at 4 device px each on a 3x
+   phone (410.67 CSS px - a 390-px phone crops 8 art px a side, its frame and the Earth's rim; 414+
+   show it whole), centred past the column's padding; other phones the screen's width */
+@media (max-width:520px){.mc{overflow-x:clip}
+ .mc img.key.px{width:100vw;margin-left:calc(50% - 50vw);margin-right:0}}
+@media (max-width:520px) and (min-resolution:3dppx){.mc img.key.px{width:410.6667px;margin-left:calc(50% - 205.3333px)}}
 .mc h3{margin:48px 0 8px;font-size:18px;color:#fff;font-weight:normal;text-transform:uppercase;letter-spacing:1px;
  border-bottom:1px solid var(--rule);padding-bottom:6px}
 .mc .links{text-align:center;margin-top:44px;line-height:2.2}

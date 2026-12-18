@@ -22,6 +22,14 @@
  .mc .mail.game{padding-left:14px;padding-right:14px}
  .mc .roadbox .title,.mc .roadmail .mtitle{--px:2.5px}}   /* the road's head fits the box: 120 art px (3 squeezed it) */
 @media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2.6667px}}   /* 8 device px */
+/* THE HERO'S BUTTON FITS (2026-12-18, user: "doesn't quite fit on the phone"): 132 art px at 3 px = 396 CSS
+   px, the column holds 374 on a 414 phone - a step down by the screen, whole device pixels each:
+   2x 2.5 (5 dev), 3x 2.6667 (8) / 2.3333 (7) / 2 (6); narrow 2x 2 (4) */
+@media (max-width:520px){.mc .ctas{--px:2.5px}}
+@media (max-width:369px){.mc .ctas{--px:2px}}
+@media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .ctas{--px:2.6667px}}
+@media (max-width:429px) and (min-resolution:3dppx),(max-width:429px) and (-webkit-min-device-pixel-ratio:3){.mc .ctas{--px:2.3333px}}
+@media (max-width:347px) and (min-resolution:3dppx),(max-width:347px) and (-webkit-min-device-pixel-ratio:3){.mc .ctas{--px:2px}}
 @media (max-width:399px){.mc .roadbox .title,.mc .roadmail .mtitle{--px:2px}}   /* narrower phones: 2.5 squeezed it (375 wide: 2.4) */
 @media (max-width:339px){.mc .roadbox .title,.mc .roadmail .mtitle{--px:1.5px}}   /* 320-wide 2x phones: 3 device px */
 @media (max-width:520px) and (min-resolution:3dppx),(max-width:520px) and (-webkit-min-device-pixel-ratio:3){.mc .radio{--px:2.3333px}}   /* Laika's speech box: 7 device px, its widest line (122 art px) still on the screen */
